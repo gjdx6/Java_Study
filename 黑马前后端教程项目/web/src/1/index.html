@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>员工查询</title>
+    <style>
+        body {
+            background-color: #f8d7da; /* 浅粉色背景，模拟截图色调 */
+            font-family: "Microsoft Yahei", sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        .query-container {
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        label {
+            font-weight: bold;
+        }
+        input[type="text"], select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 200px;
+        }
+        button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .query-btn {
+            background-color: #007bff;
+            color: white;
+        }
+        .clear-btn {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        a {
+            text-decoration: none;
+            color: orange;
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+<div class="query-container">
+    <form action="/search" name="employee-table" method="post">
+    <label for="name">姓名</label>
+    <input type="text" id="name" placeholder="请输入员工姓名">
+
+    <label for="gender">性别</label>
+    <select id="gender">
+        <option value="">请选择</option>
+        <option value="male">男</option>
+        <option value="female">女</option>
+    </select>
+
+    <label for="position">职位</label>
+    <select id="position">
+        <option value="">请选择</option>
+        <option value="manager">经理</option>
+        <option value="staff">员工</option>
+        <option value="intern">实习生</option>
+    </select>
+
+    <button type="submit" class="query-btn">查询</button>
+    <button type="reset" class="clear-btn">清空</button>
+    </form>
+
+
+    <br>
+    <table name="employee-table" id="employee-table">
+        <thead>
+        <tr>
+            <th>姓名</th>
+            <th>性别</th>
+            <th>头像</th>
+            <th>职位</th>
+            <th>入职日期</th>
+            <th>最后操作时间</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>赵敏</td>
+            <td>女</td>
+            <td><img src="avatar.jpg" alt="头像" style="width:50px;height:50px;"></td>
+            <td>班主任</td>
+            <td>2008-12-18</td>
+            <td>2023-07-22 12:05:20</td>
+            <td><a href="#">编辑</a> <a href="#">删除</a></td>
+        </tr>
+        <!-- 以下重复风清扬的行，可根据需要复制 -->
+        <tr>
+            <td>风清扬</td>
+            <td>男</td>
+            <td><img src="avatar.jpg" alt="头像" style="width:50px;height:50px;"></td>
+            <td>讲师</td>
+            <td>2015-07-22</td>
+            <td>2022-07-22 15:00:00</td>
+            <td><a href="#">编辑</a> <a href="#">删除</a></td>
+        </tr>
+        <tr>
+            <td>风清扬</td>
+            <td>男</td>
+            <td><img src="avatar.jpg" alt="头像" style="width:50px;height:50px;"></td>
+            <td>讲师</td>
+            <td>2015-07-22</td>
+            <td>2022-07-22 15:00:00</td>
+            <td><a href="#">编辑</a> <a href="#">删除</a></td>
+        </tr>
+        <tr>
+            <td>风清扬</td>
+            <td>男</td>
+            <td><img src="avatar.jpg" alt="头像" style="width:50px;height:50px;"></td>
+            <td>讲师</td>
+            <td>2015-07-22</td>
+            <td>2022-07-22 15:00:00</td>
+            <td><a href="#">编辑</a> <a href="#">删除</a></td>
+        </tr>
+        <tr>
+            <td>风清扬</td>
+            <td>男</td>
+            <td><img src="avatar.jpg" alt="头像" style="width:50px;height:50px;"></td>
+            <td>讲师</td>
+            <td>2015-07-22</td>
+            <td>2022-07-22 15:00:00</td>
+            <td><a href="#">编辑</a> <a href="#">删除</a></td>
+        </tr>
+        <tr>
+            <td>风清扬</td>
+            <td>男</td>
+            <td><img src="avatar.jpg" alt="头像" style="width:50px;height:50px;"></td>
+            <td>讲师</td>
+            <td>2015-07-22</td>
+            <td>2022-07-22 15:00:00</td>
+            <td><a href="#">编辑</a> <a href="#">删除</a></td>
+        </tr>
+        <tr>
+            <td>风清扬</td>
+            <td>男</td>
+            <td><img src="avatar.jpg" alt="头像" style="width:50px;height:50px;"></td>
+            <td>讲师</td>
+            <td>2015-07-22</td>
+            <td>2022-07-22 15:00:00</td>
+            <td><a href="#">编辑</a> <a href="#">删除</a></td>
+        </tr>
+        <tr>
+            <td>风清扬</td>
+            <td>男</td>
+            <td><img src="avatar.jpg" alt="头像" style="width:50px;height:50px;"></td>
+            <td>讲师</td>
+            <td>2015-07-22</td>
+            <td>2022-07-22 15:00:00</td>
+            <td><a href="#">编辑</a> <a href="#">删除</a></td>
+        </tr>
+        <tr>
+            <td>风清扬</td>
+            <td>男</td>
+            <td><img src="avatar.jpg" alt="头像" style="width:50px;height:50px;"></td>
+            <td>讲师</td>
+            <td>2015-07-22</td>
+            <td>2022-07-22 15:00:00</td>
+            <td><a href="#">编辑</a> <a href="#">删除</a></td>
+        </tr>
+        <tr>
+            <td>风清扬</td>
+            <td>男</td>
+            <td><img src="avatar.jpg" alt="头像" style="width:50px;height:50px;"></td>
+            <td>讲师</td>
+            <td>2015-07-22</td>
+            <td>2022-07-22 15:00:00</td>
+            <td><a href="#">编辑</a> <a href="#">删除</a></td>
+        </tr>
+        </tbody>
+    </table>
+    <script>
+        alert("欢迎使用员工查询系统！");
+        </script>
+</div>
+</body>
+</html>

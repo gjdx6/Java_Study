@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link href="./ve.js">
+</head>
+<style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: center;
+    }
+    #app {
+    //    盒子居中
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    }
+    th, td {
+        border: 1px solid #ddd;
+        padding: 8px;
+    }
+    th {
+        background-color: #f2f2f2;
+    }
+    .operation-btn {
+        text-decoration: none;
+        padding: 4px 8px;
+        border-radius: 3px;
+        margin: 0 3px;
+        display: inline-block;
+        font-size: 14px;
+    }
+    .edit-btn {
+        color: #fff;
+        background-color: #f97316;
+    }
+    .delete-btn {
+        color: #fff;
+        background-color: #ef4444;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    @keyframes fadein {
+        from {top: 0; opacity: 0;}
+        to {top: 20px; opacity: 1;}
+    }
+    @keyframes fadeout {
+        from {top: 20px; opacity: 1;}
+        to {top: 0; opacity: 0;}
+    }
+    body {
+        background-color: #f8d7da; /* 浅粉色背景，模拟截图色调 */
+        font-family: "Microsoft Yahei", sans-serif;
+        margin: 0;
+        padding: 20px;
+    }
+    label {
+        font-weight: bold;
+    }
+    input[type="text"], select {
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        width: 200px;
+    }
+    button {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    .query-btn {
+        background-color: #007bff;
+        color: white;
+    }
+    .clear-btn {
+        background-color: #6c757d;
+        color: white;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: center;
+    }
+    th, td {
+        border: 1px solid #ddd;
+        padding: 8px;
+    }
+    th {
+        background-color: #f2f2f2;
+    }
+    a {
+        text-decoration: none;
+        color: orange;
+        margin: 0 5px;
+    }
+</style>
+<!--vue常用指令-->
+<!--v-if指令：根据表达式的值，决定是否渲染元素。-->
+<!--v-else指令：当v-if指令的表达式为false时，渲染该元素。-->
+<!--v-else-if指令：当v-if指令的表达式为false时，渲染该元素。-->
+<!--v-show指令：根据表达式的值，决定是否渲染元素。-->
+<!--v-for指令：遍历数组或对象，渲染元素。-->
+<!--v-for指令的简写：当数组或对象只有一个变量时，可以省略变量名，直接用item表示。-->
+<!--v-model指令：双向绑定。-->
+<!--v-on指令：绑定事件,可以简写为: @事件名="表达式"。-->
+<!--v-bind指令：绑定属性,可以动态更新元素的属性,可以简写为: :属性名="表达式"。-->
+<!--{{}}：插值表达式，用来显示变量的值。-->
+<body>
+<div id="app">
+<!--    {{searchForm}}-->
+    <form action="/search" name="employee-table" method="post">
+        <label for="name">姓名</label>
+        <input v-model="searchForm.name" type="text" id="name" placeholder="请输入员工姓名">
+
+        <label for="gender">性别</label>
+        <select v-model ="searchForm.gender" id="gender">
+            <option value="">请选择</option>
+            <option value="1">男</option>
+            <option value="0">女</option>
+        </select>
+
+        <label for="position">职位</label>
+        <select v-model ="searchForm.position" id="position">
+            <option value="">请选择</option>
+            <option value="1">班主任</option>
+            <option value="2">讲师</option>
+            <option value="3">学工主管</option>
+            <option value="4">教研主管</option>
+            <option value="5">咨询师</option>
+        </select>
+
+        <button type="button" @click="search" class="query-btn">查询</button>
+        <button type="button" @click="clear" class="clear-btn">清空</button>
+    </form>
+    <table>
+        <thead>
+        <tr>
+            <th>序号</th>
+            <th>姓名</th>
+            <th>性别</th>
+            <th>头像</th>
+            <th>职位</th>
+            <th>入职日期</th>
+            <th>最后操作时间</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody id="employeeTableBody">
+        <tr v-for="(item, index) in empList" :key="item.id">   <!-- v-for指令，遍历empList数组，生成表格行 -->
+            <td>{{index+1}}</td>
+            <td>{{item.name}}</td>
+            <td>{{item.gender == 1 ? '男' : '女'}}</td>
+            <td><img :src="item.image" :alt="item.name"></td>
+<!--            v-if指令，根据item.position的值，决定是否渲染职位标签 -->
+<!--            <td><span v-if = "item.position ==1">班主任</span>
+                <span v-else-if="item.position ==2">讲师</span>
+                <span v-else-if="item.position ==3">学工主管</span>
+                <span v-else-if="item.position ==4">教研主管</span>
+                <span v-else-if="item.position ==5">咨询师</span>
+                <span v-else>其他</span>
+            </td>-->
+
+<!--            v-show指令，根据item.position的值，决定是否渲染性别标签，效果与v-if指令相同，但v-show指令不会渲染元素，只是简单地显示或隐藏元素。 -->
+            <td><span v-show= "item.position ==1">班主任</span>
+                <span v-show="item.position ==2">讲师</span>
+                <span v-show="item.position ==3">学工主管</span>
+                <span v-show="item.position ==4">教研主管</span>
+                <span v-show="item.position ==5">咨询师</span>
+            </td>
+            <td>{{item.entryDate}}</td>
+            <td>{{item.lastOpDate}}</td>
+            <td>
+                <a :href="'#editModal'+item.id" class="operation-btn edit-btn" @click="showEditModal(item.id)">编辑</a>
+                <a :href="'#deleteModal'+item.id" class="operation-btn delete-btn" @click="showDeleteModal(item.id)">删除</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!--Vue常用指令-->
+    <!--v-if指令-->
+    <div v-if="show">Hello Vue!</div>
+    <!--v-else指令-->
+    <div v-else>Bye Vue!</div>
+    <!--v-else-if指令-->
+    <div v-else-if="showAgain">Welcome back!</div>
+    <!--v-show指令-->
+    <div v-show="show">Hello Vue!</div>
+    <!--v-for指令-->
+    <tr v-for="(item, index) in items" :key="item.id">{{item}}</tr>
+    <!--v-for指令的简写-->
+    <tr v-for="items in items">{{item}}</tr>
+</div>
+<script src="../js/axios.js"></script>
+<!--Vue实例-->
+<script type="module">
+    import {createApp} from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js'
+    createApp({
+        data() {
+            return {
+                empList: [
+                    // 职位：1-班主任，2-讲师，3-学工主管，4-教研主管，5-咨询师
+/*                    {id: 1, name: '赵敏', gender: 0, image: 'https://picsum.photos/id/1027/80/80', position: '1', entryDate: '2008-12-18', lastOpDate: '2023-07-22 12:05:20'},
+                    {id: 2, name: '风清扬', gender: 1, image: 'https://picsum.photos/id/1012/80/80', position: '2', entryDate: '2015-07-22', lastOpDate: '2022-07-22 15:00:00'},
+                    {id: 3, name: '令狐冲', gender: 1, image: 'https://picsum.photos/id/1074/80/80', position: '2', entryDate: '2018-03-15', lastOpDate: '2023-06-10 09:30:15'},
+                    {id: 4, name: '任盈盈', gender: 0, image: 'https://picsum.photos/id/1062/80/80', position: '3', entryDate: '2010-05-20', lastOpDate: '2023-07-25 16:45:30'},
+                    {id: 5, name: '林平之', gender: 1, image: 'https://picsum.photos/id/1025/80/80', position: '4', entryDate: '2020-09-01', lastOpDate: '2023-07-20 11:20:45'},
+                    {id: 6, name: '张无忌', gender: 0, image: 'https://picsum.photos/id/1036/80/80', position: '5', entryDate: '2012-06-15', lastOpDate: '2023-07-21 14:30:00'}*/
+                ],
+                searchForm: { //封装用户输入的搜索条件
+                  name:'',
+                  gender:'',
+                  position:''
+                }
+            }
+        },
+        methods: {
+            //async: acync表示该方法是异步的，可以用await关键字等待结果。
+            /*search() {
+                // console.log(this.searchForm);
+                // 调用后台接口，获取符合条件的员工列表
+                // 显示员工列表
+                axios.get(`https://web-server.itheima.net/emps/list?name=${this.searchForm.name}&gender=${this.searchForm.gender}&position=${this.searchForm.position}`)
+                    .then((result) =>{
+                        this.empList = result.data.data;    //result.data获取的是响应体对象，data是其中的属性，存放着员工列表数据。
+                    })
+                console.log(this.empList);
+            },*/
+            async search() {
+                let result = await axios.get(`https://web-server.itheima.net/emps/list?name=${this.searchForm.name}&gender=${this.searchForm.gender}&position=${this.searchForm.position}`);
+                this.empList = result.data.data;    //result.data获取的是响应体对象，data是其中的属性，存放着员工列表数据。
+                console.log(this.empList);
+            },
+            clear() {
+                this.searchForm = {name:'',gender:'',position:''};
+                this.search();  // 清空搜索条件，重新搜索
+            }
+        },
+        mounted() {
+            // 页面加载完成后，自动搜索
+            this.search();
+        }
+    }).mount('#app');
+</script>
+</body>
+</html>
